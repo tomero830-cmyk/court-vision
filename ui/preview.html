@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Court Vision – look preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--text);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* three directions */
+body.midnight{--bg:#070B1A;--text:#EEF3FF;--muted:#8C9AC0;--a1:#5B8CFF;--a2:#A9DCFF;--hi:#F3C969;--glow1:rgba(64,110,255,.38);--glow2:rgba(40,200,230,.18);--glow3:rgba(120,80,255,.16);--glass:rgba(255,255,255,.055);--edge:rgba(255,255,255,.10);--line:rgba(169,220,255,.55)}
+body.ember{--bg:#0C0807;--text:#FFF4EA;--muted:#B39A8A;--a1:#FF7A2F;--a2:#FFD08A;--hi:#FFFFFF;--glow1:rgba(255,110,40,.32);--glow2:rgba(255,190,90,.14);--glow3:rgba(180,40,40,.18);--glass:rgba(255,240,225,.05);--edge:rgba(255,220,190,.11);--line:rgba(255,200,140,.55)}
+body.ember2{--bg:#0A0504;--text:#FFF6EE;--muted:#C2A18C;--a1:#FF5A00;--a2:#FFB627;--hi:#FFFFFF;--glow1:rgba(255,92,10,.62);--glow2:rgba(255,176,40,.30);--glow3:rgba(214,36,12,.34);--glass:rgba(255,236,220,.06);--edge:rgba(255,200,160,.16);--line:rgba(255,170,90,.85)}
+body.ember2 .glass{background:linear-gradient(180deg,rgba(255,220,190,.10),rgba(255,200,160,.03) 40%,rgba(0,0,0,.12));box-shadow:inset 0 1px 0 rgba(255,235,215,.22),inset 0 -1px 0 rgba(0,0,0,.4),0 40px 80px -30px rgba(0,0,0,.85),0 0 60px -20px rgba(255,100,20,.25)}
+body.ember2 .num{background:linear-gradient(170deg,#FFFFFF 25%,#FFC15E 70%,#FF6A00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 28px rgba(255,110,20,.35))}
+body.ember2 .court{background:radial-gradient(420px 330px at 50% -6%,rgba(255,196,120,.42),rgba(255,120,40,.10) 55%,transparent 75%),linear-gradient(180deg,rgba(40,18,10,.4),rgba(10,5,4,.9)),var(--glass)}
+body.ember2 .court::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,190,130,.035) 0 2px,transparent 2px 38px);mask:linear-gradient(180deg,rgba(0,0,0,.9),transparent 80%)}
+body.ember2 .court::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:40%;background:radial-gradient(closest-side,rgba(255,140,60,.18),transparent);filter:blur(10px)}
+body.ember2 .court .ln{stroke-width:2;filter:drop-shadow(0 0 3px rgba(255,170,90,.9)) drop-shadow(0 0 14px rgba(255,110,30,.6))}
+body.ember2 .disc .d{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,.08) 34%,rgba(30,14,8,.85) 75%);border:1px solid rgba(255,210,170,.35);box-shadow:0 14px 30px -8px rgba(0,0,0,.9),0 0 0 4px rgba(255,140,60,.06)}
+body.ember2 .disc.new .d{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75),rgba(255,190,90,.9) 30%,#FF6A00 70%,#B83A00);color:#2A0F00;border:0;box-shadow:0 14px 34px -8px rgba(255,90,0,.7),0 0 26px rgba(255,120,30,.45)}
+body.ember2 .disc{z-index:2}
+body.ember2 .mv{background:linear-gradient(90deg,rgba(255,200,160,.07),rgba(255,200,160,.02));box-shadow:inset 0 1px 0 rgba(255,230,210,.12)}
+body.ember2 .pill i.on{box-shadow:0 6px 20px -4px rgba(255,100,20,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+body.ember2 .gain b{box-shadow:0 6px 18px -6px rgba(255,100,20,.8)}
+body.aurora{--bg:#06070C;--text:#F4F5FF;--muted:#9197B3;--a1:#8B5CFF;--a2:#35E0D2;--hi:#FF8FD1;--glow1:rgba(139,92,255,.34);--glow2:rgba(53,224,210,.20);--glow3:rgba(255,95,170,.14);--glass:rgba(255,255,255,.05);--edge:rgba(255,255,255,.10);--line:rgba(140,230,225,.55)}
+.stage{position:fixed;inset:0;background:
+ radial-gradient(900px 600px at 12% -10%,var(--glow1),transparent 60%),
+ radial-gradient(700px 500px at 95% 15%,var(--glow2),transparent 60%),
+ radial-gradient(800px 600px at 60% 120%,var(--glow3),transparent 60%),var(--bg)}
+.stage::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr;padding:22px 34px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px}
+.brand b{font-size:19px;letter-spacing:.02em}
+.brand b span{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px)}
+.pill i{font-style:normal;padding:7px 16px;border-radius:999px;font-weight:700;color:var(--muted);font-size:14px}
+.pill i.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#0A0D18}
+.main{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;margin-top:22px;min-height:0}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.6)}
+.hero{padding:26px 30px}
+.eyebrow{color:var(--muted);font-weight:600;font-size:14px}
+.num{font-size:118px;font-weight:800;line-height:.95;letter-spacing:-.045em;background:linear-gradient(160deg,var(--text) 30%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:6px}
+.gain{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700}
+.gain b{padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0A0D18}
+.gain span{color:var(--muted)}
+.ring{float:right;width:120px;height:120px;margin-top:-6px}
+.moves{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.mv{display:grid;grid-template-columns:1fr 24px 1fr auto;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--edge)}
+.mv .o{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,120,120,.7);font-weight:700}
+.mv .i{font-weight:800}.mv small{display:block;color:var(--muted);font-weight:500;font-size:12px;text-decoration:none}
+.mv .g{font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.court{position:relative;padding:0;overflow:hidden}
+.court svg.c{display:block;width:100%;height:100%}
+.court .ln{fill:none;stroke:var(--line);stroke-width:1.6;filter:drop-shadow(0 0 6px var(--line))}
+.disc{position:absolute;transform:translate(-50%,-50%);text-align:center;width:120px}
+.disc .d{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.disc.new .d{border:2px solid transparent;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%) padding-box,linear-gradient(135deg,var(--a1),var(--a2)) border-box}
+.disc .n{margin-top:6px;font-weight:700;font-size:13px}
+.disc .cap{position:absolute;margin-left:22px;margin-top:-18px;background:var(--hi);color:#111;font-weight:800;font-size:11px;padding:1px 7px;border-radius:999px}
+.label{position:absolute;left:18px;bottom:16px;font-size:12px;font-weight:700;color:var(--muted);padding:4px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
+.tag{position:absolute;right:18px;top:16px;font-size:12px;font-weight:700;color:var(--muted)}
+</style></head>
+<body class="midnight">
+<div class="stage"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>
+        <path d="M45 14 A21 21 0 1 0 45 50" fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M26 17 L35.5 45 L45 17" fill="none" stroke="var(--hi)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="35.5" cy="51.5" r="2.6" fill="var(--hi)"/></svg>
+      <b>Court <span>Vision</span></b>
+    </div>
+    <div class="pill"><i>Decide</i><i class="on">Fine-tune</i><i>Confirm</i></div>
+    <div class="pill"><i>TP23</i><i class="on">TP8</i></div>
+  </div>
+  <div class="main">
+    <div>
+      <div class="glass hero">
+        <svg class="ring" viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="301" stroke-dashoffset="70" transform="rotate(-90 60 60)"/>
+          <text x="60" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">77%</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">of ceiling</text></svg>
+        <div class="eyebrow">Round 15 · TP8 · expected points</div>
+        <div class="num">176</div>
+        <div class="gain"><b>+47.6</b><span>vs keeping your squad</span></div>
+      </div>
+      <div class="moves">
+        <div class="mv"><div class="o">Chima Moneke<small>Forward · Crvena Zvezda · 6.7</small></div><div>→</div><div class="i">Sasha Vezenkov<small>Forward · Olympiacos · 17M</small></div><div class="g">+25.3</div></div>
+        <div class="mv"><div class="o">Yam Madar<small>Guard · Maccabi · 17.0</small></div><div>→</div><div class="i">Carlik Jones<small>Guard · Partizan · 16M</small></div><div class="g">+10.1</div></div>
+        <div class="mv"><div class="o">Pablo Laso<small>Coach · Anadolu Efes</small></div><div>→</div><div class="i">Alex Mumbru<small>Coach · Virtus · 57% to win</small></div><div class="g">+5.4</div></div>
+      </div>
+    </div>
+    <div class="glass court">
+      <svg class="c" viewBox="0 0 500 520" preserveAspectRatio="xMidYMid slice">
+        <g class="ln"><path d="M30 520 V450 A225 225 0 0 1 470 450 V520"/><rect x="170" y="330" width="160" height="190" rx="2"/><circle cx="250" cy="330" r="60"/><path d="M190 0 A60 60 0 0 0 310 0"/><circle cx="250" cy="480" r="11"/><line x1="220" y1="497" x2="280" y2="497"/></g>
+      </svg>
+      <div class="disc" style="left:20%;top:16%"><div class="d">24.9</div><div class="n">TJ Shorts</div></div>
+      <div class="disc new" style="left:50%;top:13%"><div class="d">27.1</div><div class="n">Carlik Jones</div></div>
+      <div class="disc" style="left:80%;top:16%"><div class="d">19.8</div><div class="n">Talen Horton-Tucker</div></div>
+      <div class="disc new" style="left:50%;top:45%"><div class="d">32.0</div><span class="cap">C</span><div class="n">Sasha Vezenkov</div></div>
+      <div class="disc" style="left:50%;top:76%"><div class="d">22.2</div><div class="n">Mathias Lessort</div></div>
+      <span class="tag">Glass court</span><span class="label">3G · 1F · 1C</span>
+    </div>
+  </div>
+</div>
+<script>
+const t = new URLSearchParams(location.search).get('t') || 'midnight'; document.body.className = t;
+const cs = getComputedStyle(document.body);
+document.querySelectorAll('.s1').forEach(s => s.setAttribute('stop-color', cs.getPropertyValue('--a1').trim()));
+document.querySelectorAll('.s2').forEach(s => s.setAttribute('stop-color', cs.getPropertyValue('--a2').trim()));
+</script>
+</body></html>

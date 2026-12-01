@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(t)localStorage.setItem("cv-theme",t);t=localStorage.getItem("cv-theme")||"blend";document.body.classList.add("theme-"+t)})()</script>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8602A"/><stop offset="1" stop-color="#E8A25C"/></linearGradient></defs><path d="M70 20 A33 33 0 1 0 70 80" fill="none" stroke="url(#lgTop)" stroke-width="7" stroke-linecap="round"/><path d="M40 26 L55 66 L70 26" fill="none" stroke="#FFF1E2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="78" r="4.5" fill="#E8A25C"/></svg>
+    <span class="brand-name">Court <span>Vision</span></span>
+  </div>
+  <nav class="menu" aria-label="Sections">
+    <button data-home="1">Home</button>
+    <button data-page="ghost">Live</button>
+    <button data-page="players">Players</button>
+    <button data-page="planner">Plan</button>
+    <button data-page="league">League</button>
+    <div class="more-wrap">
+      <button class="more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false">More</button>
+      <div class="more-pop" id="morePop" hidden>
+        <button data-page="learning">Learning</button>
+        <button data-page="squad">Fix my squad</button>
+      </div>
+    </div>
+  </nav>
+  <div class="top-right">
+    <div class="teams" role="tablist" aria-label="Team" id="teamSwitch"></div>
+    <div class="deadline" title="Transfer window closes 30 minutes before the first tip-off">
+      <span id="roundLabel">Round —</span>
+      <b id="countdown">—</b>
+    </div>
+  </div>
+</header>
+
+<div class="stepper" id="stepper" role="tablist" aria-label="Steps">
+  <button data-step="1" role="tab"><i>1</i>Decide</button>
+  <span class="step-line" aria-hidden="true"></span>
+  <button data-step="2" role="tab"><i>2</i>Fine-tune</button>
+  <span class="step-line" aria-hidden="true"></span>
+  <button data-step="3" role="tab"><i>3</i>Confirm</button>
+</div>
+
+<main>
+  <!-- Home after the transfers: your lineup for this round (no more suggestions) -->
+  <section class="home-done" id="homeDone" hidden aria-label="Your lineup this round"></section>
+  <!-- ① Decide -->
+  <section class="step" id="step1" aria-label="Decide">
+    <div class="decide">
+      <div class="d-head">
+        <div>
+          <div class="eyebrow" id="decTitle">Round —</div>
+          <div class="big-score"><b id="decScore">—</b><span>expected points</span></div>
+          <div class="sub" id="decGain"></div>
+        </div>
+        <div class="deadline-card">
+          <span>Transfer window closes</span>
+          <b id="decDeadline">—</b>
+          <em id="decLeft"></em>
+        </div>
+      </div>
+      <div class="race" id="decRace"></div>
+      <div class="alerts" id="decAlerts"></div>
+      <h2 class="sec">Transfers</h2>
+      <div class="moves-list" id="decMoves"></div>
+      <div class="trust" id="decTrust"></div>
+      <div class="pair">
+        <div class="role-card" id="decCaptain"></div>
+        <div class="role-card" id="decCoach"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="goTune">Fine-tune</button>
+        <button class="btn primary" id="goConfirm">Looks good — confirm</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② Fine-tune -->
+  <section class="step" id="step2" aria-label="Fine-tune" hidden>
+    <div class="tune">
+      <div class="tune-left">
+        <div class="court-frame">
+          <span class="formation" id="formation"></span>
+          <svg class="court" viewBox="0 0 500 470" role="img" aria-label="Court with the starting five">
+            <rect x="0" y="0" width="500" height="470" rx="18" class="floor"/>
+            <g class="lines">
+              <path d="M30 470 V400 A225 225 0 0 1 470 400 V470"/>
+              <rect x="170" y="280" width="160" height="190"/>
+              <circle cx="250" cy="280" r="60"/>
+              <path d="M190 0 A60 60 0 0 0 310 0"/>
+              <circle cx="250" cy="430" r="11"/>
+              <line x1="220" y1="447" x2="280" y2="447"/>
+            </g>
+          </svg>
+          <div class="magnets" id="magnets"></div>
+        </div>
+        <div class="bench">
+          <div class="bench-title">Bench <span>counts 50%</span></div>
+          <div class="bench-row" id="bench"></div>
+        </div>
+      </div>
+      <aside class="panel">
+        <div class="score">
+          <div><span>No changes</span><b id="scoreNow">—</b></div>
+          <div class="score-main"><span id="scoreLbl">Recommended</span><b id="scoreRec">—</b><em id="scoreGain"></em></div>
+        </div>
+        <div class="horizon" id="horizonView" hidden></div>
+        <div class="controls">
+          <div class="goal" role="radiogroup" aria-label="Goal">
+            <button data-goal="title" aria-pressed="true">Win the title</button>
+            <button data-goal="points" aria-pressed="false">Most points</button>
+            <button data-goal="beat" aria-pressed="false">Beat the leader</button>
+          </div>
+          <label class="ctl"><span class="ctl-head"><span>Transfers</span><output id="trOut">3</output></span>
+            <input type="range" id="tr" min="0" max="9" value="3">
+            <span class="ctl-scale"><span>0</span><span>3 · normal</span><span>9 · bonus</span></span></label>
+          <label class="ctl"><span class="ctl-head"><span>Style</span><output id="chaseOut">Differentiate</output></span>
+            <input type="range" id="chase" min="-0.5" max="1" step="0.25" value="0.5">
+            <span class="ctl-scale"><span>Protect lead</span><span>Expected</span><span>Bold</span></span></label>
+          <label class="ctl"><span class="ctl-head"><span>Coach up to</span><output id="coachOut">7M</output></span>
+            <input type="range" id="coach" min="5" max="14" value="7"></label>
+          <label class="switch"><input type="checkbox" id="smart" checked><span>Smart coach (tell me if a pricier coach is worth it)</span></label>
+          <label class="switch"><input type="checkbox" id="horizon"><span>Plan 3 rounds ahead</span></label>
+          <label class="switch"><input type="checkbox" id="avoid" checked><span>Differentiate from my other team</span></label>
+          <label class="switch"><input type="checkbox" id="rivals" checked><span>Differentiate from rivals above me</span></label>
+          <button class="btn max9" id="max9" type="button">Max points</button>
+          <p class="muted max9-note" id="max9Note">Uses only the 9-transfer bonus – no triple captain, double vice or full-squad bonus. Captain ×2, bench 50%, within 100M.</p>
+        </div>
+        <div class="moves" id="moves"></div>
+        <ul class="checks" id="checks"></ul>
+        <div class="actions"><button class="btn primary" id="goConfirm2">Continue to confirm</button></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ③ Confirm -->
+  <section class="step" id="step3" aria-label="Confirm" hidden>
+    <div class="confirm">
+      <div class="eyebrow" id="confTitle">Round —</div>
+      <h2 class="conf-h">Make these changes on Sport5</h2>
+      <p class="muted">Tick each one as you do it. Court Vision never changes your Sport5 account.</p>
+      <ol class="checklist" id="checklist"></ol>
+      <div class="conf-total" id="confTotal"></div>
+      <div class="actions">
+        <button class="btn" id="backTune">Back to fine-tune</button>
+        <label class="inst-note"><span>Did anything differently? One line on why (optional)</span>
+          <input id="instNote" type="text" maxlength="200" placeholder="e.g. kept Moneke – I think he plays 30 minutes"></label>
+        <button class="btn primary" id="madeIt">I made the changes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- More pages (top menu) -->
+  <section class="page" id="page" hidden>
+    <div class="page-head"><button class="back" id="pageBack">← Home</button><h1 id="pageTitle"></h1><div class="subtabs" id="subTabs" role="tablist"></div></div>
+    <div id="page-players" class="pg" hidden>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search player or team" aria-label="Search">
+        <div class="chips" id="posChips"></div>
+        <select id="sort" aria-label="Sort">
+          <option value="pred">Expected points</option><option value="value">Points per million</option>
+          <option value="own">Least owned</option><option value="price">Price</option>
+        </select>
+      </div>
+      <div class="plist" id="plist"></div>
+    </div>
+    <div id="page-injuries" class="pg" hidden></div>
+    <div id="page-planner" class="pg" hidden></div>
+    <div id="page-ghost" class="pg" hidden></div>
+    <div id="page-league" class="pg" hidden></div>
+    <div id="page-learning" class="pg" hidden></div>
+    <div id="page-bonus" class="pg" hidden></div>
+    <div id="page-squad" class="pg" hidden></div>
+  </section>
+</main>
+
+<!-- Player card -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="dName">
+    <button class="drawer-x" id="dClose" aria-label="Close">×</button>
+    <div class="d-top">
+      <div><h2 id="dName"></h2><div class="muted" id="dSub"></div></div>
+      <div class="d-pred"><b id="dPred"></b><span id="dRange"></span></div>
+    </div>
+    <p class="d-why" id="dWhy"></p>
+    <div class="d-block" id="dNext"></div>
+    <div class="d-block"><div class="d-title">Your plan</div><div id="dPlan"></div></div>
+    <div class="d-block"><div class="d-title">Sport5 points per round (bars) and minutes (line)</div>
+      <svg id="dChart" viewBox="0 0 520 170" role="img" aria-label="Season form"></svg></div>
+    <div class="d-block"><div class="d-title">What you know that the model doesn't</div><div class="d-tune" id="dTune"></div></div>
+  </div>
+</div>
+
+<div class="boot" id="boot">
+  <div class="boot-inner">
+    <svg class="boot-mono" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgBoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8602A"/><stop offset="1" stop-color="#E8A25C"/></linearGradient></defs><path d="M70 20 A33 33 0 1 0 70 80" fill="none" stroke="url(#lgBoot)" stroke-width="7" stroke-linecap="round"/><path d="M40 26 L55 66 L70 26" fill="none" stroke="#FFF1E2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="78" r="4.5" fill="#E8A25C"/></svg>
+    <h1>Court Vision</h1>
+    <p id="bootLine">Loading round…</p>
+    <span class="boot-hint">Click anywhere for your briefing · then say “Wake up Jarvis, daddy’s home”</span>
+  </div>
+</div>
+
+<div class="assistant">
+  <button class="orb" id="orb" aria-label="Talk to Court Vision"></button>
+  <div class="say" id="say" hidden></div>
+</div>
+<div class="wake-hint" id="wakeHint" hidden>Starting microphone…</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

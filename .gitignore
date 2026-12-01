@@ -1,0 +1,7 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+config.json
+ui/recaps/
+.DS_Store
